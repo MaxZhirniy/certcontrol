@@ -1,0 +1,12 @@
+SELECT current_user = 'certcontrol_operator',
+       NOT pg_has_role(current_user, 'certcontrol_owner', 'MEMBER'),
+       NOT has_schema_privilege(current_user, 'cc_private', 'USAGE'),
+       NOT has_schema_privilege(current_user, 'cc_api', 'CREATE'),
+       NOT has_schema_privilege(current_user, 'public', 'CREATE'),
+       NOT has_table_privilege(current_user, (SELECT c.oid FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='cc_private' AND c.relname='certificates'), 'SELECT'),
+       NOT has_table_privilege(current_user, (SELECT c.oid FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='cc_private' AND c.relname='certificates'), 'DELETE'),
+       NOT has_database_privilege(current_user, current_database(), 'TEMP'),
+       NOT has_database_privilege(current_user, current_database(), 'CREATE'),
+       current_setting('listen_addresses') = '',
+       inet_server_addr() IS NULL,
+       current_setting('search_path') = 'pg_catalog';

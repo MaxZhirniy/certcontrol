@@ -1,0 +1,25 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 17
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam monochrome true
+skinparam linetype ortho
+left to right direction
+package "Клиент C++17" {
+    component "Desktop.cpp\nОкна Qt Widgets" as desktop
+    component "Registry\nОперации реестра" as registry
+    component "PostgresSession\nСоединение и транзакции" as session
+    component "Certificate\nПроверка реквизитов" as certificate
+    component "Storage\nЧтение файла CERT0001" as storage
+}
+component "libpq\nКлиентская библиотека" as libpq
+
+desktop ..> registry
+registry ..> session
+registry ..> certificate
+registry ..> storage
+storage ..> certificate
+session ..> libpq
+@enduml

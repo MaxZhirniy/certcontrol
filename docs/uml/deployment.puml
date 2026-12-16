@@ -1,0 +1,26 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 17
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam monochrome true
+skinparam linetype ortho
+
+node "Рабочая станция Linux" {
+    component "Графический сеанс\nX11 или XWayland" as display
+    folder "Каталог ./exchange\nИмпорт и выгрузка" as exchange
+    node "Контейнер CertControl\nСеть отключена" {
+        artifact "queries.sql" as queries
+        component "Клиент CertControl\nQt Widgets, Registry, PostgresSession" as client
+        database "PostgreSQL 18\ncc_api, cc_private" as postgres
+        client .up.> queries
+        client <--> postgres : libpq\nUnix-сокет
+    }
+    folder "Том Docker database" as storage
+}
+
+client -up-> display
+client <-up-> exchange
+postgres -down-> storage : Файлы кластера
+@enduml

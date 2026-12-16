@@ -1,0 +1,36 @@
+# Результаты сборки и временный кэш
+/certcontrol
+/libcertcontrol.so
+*.o
+__pycache__/
+*.py[cod]
+
+# Локальные данные PostgreSQL, реестры и резервные копии
+/database/
+/certcontrol-postgresql/
+*.dat
+*.dump
+*.dump.partial.*
+*.backup
+*.sqlite3
+*.sqlite3-*
+
+# Локальные параметры и ключи
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Временные файлы редакторов и офисных приложений
+~$*
+*.swp
+*~
+
+# Локальные документы курсовой
+/docs/*.docx
+
+# Графическая сборка и папка обмена с контейнером
+/certcontrol-gui
+/exchange/
+/docs/*.pptx

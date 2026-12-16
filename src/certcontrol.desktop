@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Учёт цифровых сертификатов
+Comment=Локальный реестр сертификатов
+Exec=certcontrol-gui
+Terminal=false
+Categories=Office;

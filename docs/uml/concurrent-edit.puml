@@ -1,0 +1,28 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam monochrome true
+hide footbox
+participant "Оператор" as user
+participant "Окно Qt" as window
+participant "Registry" as registry
+participant "PostgresSession" as session
+database "PostgreSQL" as db
+
+user -> window : Сохранить изменения
+window -> registry : update(поля, карточка)
+registry -> session : query("save", параметры)
+session -> db : save_record
+alt Версия актуальна
+    db --> session : Запись обновлена
+    session --> registry : Успех
+    registry --> window : Успех
+    window --> user : Изменения сохранены
+else Запись изменилась или удалена
+    db --> session : SQLSTATE 40001
+    session --> registry : DatabaseError
+    registry --> window : DatabaseError
+    window --> user : Сообщение о конфликте
+end
+@enduml

@@ -1,0 +1,21 @@
+services:
+  certcontrol:
+    build:
+      context: .
+      args:
+        USER_ID: ${CERTCONTROL_UID:-1000}
+        GROUP_ID: ${CERTCONTROL_GID:-1000}
+    network_mode: none
+    stdin_open: true
+    tty: true
+    init: true
+    environment:
+      DISPLAY: ${DISPLAY:?Нужен сеанс X11 или XWayland}
+      XAUTHORITY: /run/certcontrol-xauthority
+    volumes:
+      - database:/var/lib/certcontrol
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/run/certcontrol-xauthority:ro
+      - ./exchange:/exchange
+volumes:
+  database:
