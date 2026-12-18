@@ -1,0 +1,18 @@
+services:
+  certcontrol:
+    image: certcontrol:1.0.0
+    network_mode: none
+    stdin_open: true
+    tty: true
+    init: true
+    environment:
+      DISPLAY: ${DISPLAY}
+      XAUTHORITY: /run/certcontrol-xauthority
+    volumes:
+      - database:/var/lib/certcontrol
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro
+      - ${XAUTHORITY:-${HOME}/.Xauthority}:/run/certcontrol-xauthority:ro
+      - ./exchange:/exchange
+
+volumes:
+  database:
